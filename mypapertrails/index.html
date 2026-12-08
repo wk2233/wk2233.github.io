@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>纸绘童话</title>
     <meta name="description" content="纸绘童话：在无尽立体绘本里散步。走过纸村庄、森林和小径，拾起纸片，点亮灯笼。" />
     <link rel="canonical" href="https://wk2233.github.io/mypapertrails/" />
@@ -22,11 +22,24 @@
     <meta name="twitter:image" content="https://wk2233.github.io/mypapertrails/social-card.jpg" />
     <meta name="twitter:image:alt" content="纸片旅人走在纸绘童话的彩色立体绘本里。" />
     <link rel="icon" href="data:," />
-    <style>html,body{cursor:none;background:#1c130d;height:100%;margin:0;overflow:hidden}canvas#atlas{cursor:none;touch-action:none;outline:none;width:100%;height:100%;display:block;position:fixed;inset:0}#hint{text-align:center;letter-spacing:.14em;color:#fff0d6c7;text-shadow:0 1px 6px #140a008c;pointer-events:none;-webkit-user-select:none;user-select:none;opacity:0;font:500 13px/1 Georgia,Times New Roman,serif;transition:opacity 1.4s;position:fixed;bottom:4.5vh;left:0;right:0}#hint.on{opacity:1}</style>
-    <script type="module" crossorigin src="./assets/index-D1PC4J-z.js"></script>
+    <style>html,body{cursor:none;touch-action:none;overscroll-behavior:none;background:#1c130d;height:100%;margin:0;overflow:hidden}canvas#atlas{cursor:none;touch-action:none;outline:none;width:100%;height:100%;display:block;position:fixed;inset:0}#hint{text-align:center;letter-spacing:.14em;color:#fff0d6c7;text-shadow:0 1px 6px #140a008c;pointer-events:none;-webkit-user-select:none;user-select:none;opacity:0;font:500 13px/1 Georgia,Times New Roman,serif;transition:opacity 1.4s;position:fixed;bottom:4.5vh;left:0;right:0}#hint.on{opacity:1}body.phone #hint{display:none}#hud{z-index:5;pointer-events:none;display:none;position:fixed;inset:0}body.phone #hud{display:block}#hud button,#stick{pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;color:#fff4dceb;text-shadow:0 1px 4px #140a008c;background:#1c120a47;border:1px solid #ffecd273;padding:0;font:600 13px/1 PingFang SC,Microsoft YaHei,sans-serif}#hud button{border-radius:50%;width:58px;height:58px}#hud button.on{background:#ffba546b}.side{flex-direction:column;gap:14px;display:flex;position:absolute;top:18%}.side.l{left:calc(12px + env(safe-area-inset-left))}.side.r{right:calc(12px + env(safe-area-inset-right))}#accel{left:calc(22px + env(safe-area-inset-left));bottom:calc(36px + env(safe-area-inset-bottom));width:74px;height:74px;font-size:15px;position:absolute}#stick{right:calc(18px + env(safe-area-inset-right));bottom:calc(28px + env(safe-area-inset-bottom));background:#140c0638;border-radius:50%;width:132px;height:132px;position:absolute}#knob{pointer-events:none;background:#fff4dc8c;border:1px solid #ffecd2b3;border-radius:50%;width:54px;height:54px;margin:-27px 0 0 -27px;position:absolute;top:50%;left:50%}#turn{z-index:8;color:#fff4dceb;letter-spacing:.12em;background:#140c06b8;justify-content:center;align-items:center;font:600 18px/1.4 PingFang SC,Microsoft YaHei,sans-serif;display:none;position:fixed;inset:0}body.landscape-phone #turn{display:flex}</style>
+    <script type="module" crossorigin src="./assets/index-D4Y2TUDe.js"></script>
   </head>
   <body>
     <canvas id="atlas" tabindex="0"></canvas>
-    <div id="hint">WASD / 点击行走 &nbsp;·&nbsp; Shift 奔跑 &nbsp;·&nbsp; Ctrl 慢走 &nbsp;·&nbsp; Tab 地图 &nbsp;·&nbsp; N 昼夜 &nbsp;·&nbsp; M 音乐 &nbsp;·&nbsp; V 镜头</div>
+    <div id="hint">WASD / 点击行走 &nbsp;·&nbsp; Shift 奔跑 &nbsp;·&nbsp; Ctrl 慢走 &nbsp;·&nbsp; Tab 地图 &nbsp;·&nbsp; N 昼夜 &nbsp;·&nbsp; M 音乐 &nbsp;·&nbsp; V 镜头</div>
+    <div id="hud">
+      <div class="side l">
+        <button id="btn-map" type="button">地图</button>
+        <button id="btn-night" type="button">昼夜</button>
+      </div>
+      <div class="side r">
+        <button id="btn-view" type="button">视角</button>
+        <button id="btn-sound" type="button">声音</button>
+      </div>
+      <button id="accel" type="button">加速</button>
+      <div id="stick"><div id="knob"></div></div>
+    </div>
+    <div id="turn">请竖屏游玩</div>
   </body>
 </html>
